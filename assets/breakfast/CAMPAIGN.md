@@ -8,9 +8,19 @@ Separate campaign pages:
 - Russian: `/zavtrak/podarok/`
 - English: `/all-day-breakfast/gift/`
 
-The regular breakfast pages remain available. The brief's example pointed at `/dorucak/`; new campaign links must use `/dorucak/poklon/`. These temporary personalised offer pages use `noindex,follow` and are not added to the sitemap.
+The regular breakfast pages remain available. Links to `/dorucak/`, `/zavtrak/` or `/all-day-breakfast/` with `utm_campaign=blogeri` and a syntactically valid creator slug open the corresponding gift page before analytics loads. The redirect preserves the entire query string and fragment, including Instagram click IDs. Offer configuration still validates whether the creator is active. Ordinary breakfast visits do not redirect. These temporary personalised offer pages use `noindex,follow` and are not added to the sitemap.
 
 ## Approved offer
+
+On 2026-12-17 the owner approved Vladana (`vladana`, `WAXBREW-VLADANA`), Rea (`rea`, `WAXBREW-REA`) and Renata (`renata`, `WAXBREW-RENATA`). Renata's previous slug `detaljzivota` remains active with the same coupon code. No other creators were deactivated and the offer deadline remains 2026-12-31.
+
+Current links supplied by the owner:
+
+- Vladana: `https://waxbrew.com/dorucak/?utm_source=instagram&utm_medium=stories&utm_campaign=blogeri&utm_content=vladana`
+- Rea: `https://waxbrew.com/dorucak/?utm_source=instagram&utm_medium=stories&utm_campaign=blogeri&utm_content=rea`
+- Renata: `https://waxbrew.com/dorucak/?utm_source=instagram&utm_medium=stories&utm_campaign=blogeri&utm_content=renata`
+
+GA4 and Meta keep the incoming approved slug as `blogger_id`; combine `renata` and `detaljzivota` when reporting Renata's totals. Coupon codes are identical for these two aliases.
 
 On 2026-11-22 the owner confirmed one dessert of the guest's choice: brownie, lemon cake or cheesecake. Renata (`detaljzivota`), Dragana (`dragana_cvijet_iz_kamena`) and Ana (`___anamarkovic___`) are active in `blogger-campaign.json`. Codes are `WAXBREW-RENATA`, `WAXBREW-DRAGANA` and `WAXBREW-ANA`. Manuela (`mjfiiii`) is inactive pending the owner's confirmation of audience geography (Budva/coastal audience); do not activate her based only on the conditional approval. Publication of the site is separate from configuring these coupons.
 
@@ -55,7 +65,7 @@ The current offer-page view is sent if consent is granted after the page opens. 
 Account-side setup is separate and has not been performed by this code change:
 
 - Meta: create website Custom Audiences on this dataset for `BloggerVisit` (90 days) and `BreakfastCouponOpen` (30 days). Optional per-creator audiences filter `blogger_id`.
-- GA4: create audiences for `view_breakfast_offer` (90 days) and `view_breakfast_coupon` (30 days), with same-event conditions `campaign_name=blogeri` and `blogger_id` matching one of `detaljzivota`, `dragana_cvijet_iz_kamena`, `___anamarkovic___`. Register event-scoped `blogger_id` as a custom dimension for creator reporting/filtering; `coupon_code` is optional.
+- GA4: create audiences for `view_breakfast_offer` (90 days) and `view_breakfast_coupon` (30 days), with same-event conditions `campaign_name=blogeri` and `blogger_id` matching one of `vladana`, `rea`, `renata`, `detaljzivota`, `dragana_cvijet_iz_kamena`, `___anamarkovic___`. Register event-scoped `blogger_id` as a custom dimension for creator reporting/filtering; `coupon_code` is optional.
 - Verify the GA4 property is linked to the intended Google Ads account with personalised advertising enabled, then verify audience export. The site's consent signals do not establish this account link.
 - In Events Manager and GA4, verify real incoming visits. Browser checks establish correct requests, not account-side audience creation or eligibility for delivery.
 

@@ -8,6 +8,9 @@
     "en": "brownie, lemon cake or cheesecake"
   },
   "bloggers": {
+    "vladana": {"name": "Vladana", "code": "WAXBREW-VLADANA", "active": true},
+    "rea": {"name": "Rea", "code": "WAXBREW-REA", "active": true},
+    "renata": {"name": "Renata · @detaljzivota", "code": "WAXBREW-RENATA", "active": true},
     "detaljzivota": {"name": "Renata · @detaljzivota", "code": "WAXBREW-RENATA", "active": true},
     "dragana_cvijet_iz_kamena": {"name": "Dragana · @dragana_cvijet_iz_kamena", "code": "WAXBREW-DRAGANA", "active": true},
     "___anamarkovic___": {"name": "Ana · @___anamarkovic___", "code": "WAXBREW-ANA", "active": true},
