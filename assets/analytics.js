@@ -1,5 +1,20 @@
+(function () {
+  // Route blogger breakfast links before tracking to avoid a second pageview.
+  var offers = {
+    '/dorucak': '/dorucak/poklon/',
+    '/zavtrak': '/zavtrak/podarok/',
+    '/all-day-breakfast': '/all-day-breakfast/gift/'
+  };
+  var target = offers[location.pathname.replace(/\/$/, '')];
+  var query = new URLSearchParams(location.search);
+  if (target && query.get('utm_campaign') === 'blogeri' && /^[a-z0-9_.-]{1,64}$/.test(query.get('utm_content') || '')) {
+    window.WaxBrewCampaignRedirect = true;
+    location.replace(target + location.search + location.hash);
+  }
+})();
 window.dataLayer = window.dataLayer || [];
 function gtag() {
+  if (window.WaxBrewCampaignRedirect) return;
   dataLayer.push(arguments);
   if (arguments[0] === 'event') {
     // Only the current landing-page view is retained while marketing loads.
@@ -27,6 +42,7 @@ gtag('config', 'G-PMMNXCF8LX', { page_path: location.pathname, page_title: docum
 
 (function () {
   var s = document.createElement('script');
+  if (window.WaxBrewCampaignRedirect) return;
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=G-PMMNXCF8LX';
   document.head.appendChild(s);
