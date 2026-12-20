@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   if (window.WaxBrewMarketing) return;
-  var PIXEL_ID = '2044160039594691';
+  var PIXEL_ID = '2379203536237846';
   var KEY = 'waxbrew_ad_consent_v1';
   var consent = window.WaxBrewAdConsent || {preference:null, granted:false, demo:false};
   var initialized = false;

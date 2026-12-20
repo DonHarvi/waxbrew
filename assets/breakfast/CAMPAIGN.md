@@ -48,7 +48,7 @@ The browser fetches configuration without caching, uses text content for names/c
 
 ### Advertising audiences
 
-Shared `assets/analytics.js` loads `assets/marketing.js`. Meta dataset/pixel: `2044160039594691`; GA4: `G-PMMNXCF8LX`.
+Shared `assets/analytics.js` loads `assets/marketing.js`. Meta dataset/pixel: `2379203536237846`; GA4: `G-PMMNXCF8LX`.
 
 Advertising consent defaults to denied. The visitor can allow or decline advertising cookies in English, Serbian or Russian and change their choice using the footer button. The choice expires after 180 days. Meta is loaded only after permission; Google `ad_storage`, `ad_user_data` and `ad_personalization` follow the same choice. Existing Google analytics collection is unchanged. This is advertising consent, not a replacement of the site's overall privacy policy. No noscript pixel bypass is installed.
 
